@@ -1,0 +1,28 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+venv/
+.env
+.pytest_cache/
+
+# ML generated files
+*.joblib
+*.pkl
+
+# Uploaded files
+uploads/
+*.csv
+*.xlsx
+
+# Frontend
+node_modules/
+dist/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
