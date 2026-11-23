@@ -1,0 +1,12 @@
+{
+  "invoice_amount": "invoice_amount",
+  "tax_rate": "tax_rate",
+  "vendor_age_days": "vendor_age_days",
+  "vendor_invoice_count": "vendor_invoice_count",
+  "invoices_last_30_days": "invoices_last_30_days",
+  "amount_deviation_ratio": "amount_deviation_ratio",
+  "payment_terms_days": "payment_terms_days",
+  "days_until_due": "days_until_due",
+  "is_weekend": "is_weekend",
+  "is_fraud": "is_fraud"
+}

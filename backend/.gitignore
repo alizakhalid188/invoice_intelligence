@@ -16,6 +16,12 @@ uploads/
 *.csv
 *.xlsx
 
+# Downloaded Kaggle training data
+app/ml/data/kaggle/*
+!app/ml/data/kaggle/.gitkeep
+*.parquet
+*.jsonl
+
 # Frontend
 node_modules/
 dist/

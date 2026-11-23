@@ -4,8 +4,16 @@ sqlalchemy
 pymysql
 pandas
 numpy
+pyarrow
 scikit-learn
 joblib
+kagglehub[pandas-datasets]
 python-multipart
 pydantic-settings
 openpyxl
+pypdf
+python-dateutil
+"python-jose[cryptography]"
+pydantic[email]
+pytest
+httpx

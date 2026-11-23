@@ -1,0 +1,106 @@
+
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #191916;
+  background: #F3EDE1;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  --cream: #F3EDE1;
+  --charcoal: #191916;
+  --orange: #E97836;
+  --off-white: #FCFAF5;
+  --beige: #E7DFD0;
+  --muted: #77736B;
+  --success: #567B59;
+  --warning: #D99A36;
+  --danger: #C94B3C;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: #E97836;
+  color: white;
+}
+
+.page-container {
+  width: min(1180px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.orange-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 20px;
+  border-radius: 8px;
+  background: var(--orange);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  transition: .2s ease;
+}
+
+.orange-button:hover {
+  background: #d96527;
+  transform: translateY(-1px);
+}
+
+.outline-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 19px;
+  border: 1px solid #d8cebd;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: .2s ease;
+}
+
+.outline-button:hover {
+  background: #e7dfd0;
+}
+
+.card-surface {
+  background: var(--off-white);
+  border: 1px solid #e8e0d3;
+  border-radius: 14px;
+}
+
+.muted-text {
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .page-container {
+    width: min(100% - 32px, 1180px);
+  }
+}
