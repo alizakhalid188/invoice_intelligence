@@ -1,15 +1,16 @@
-
 @import "tailwindcss";
 
 :root {
   font-family: Inter, "Segoe UI", sans-serif;
   font-size: 16px;
   line-height: 1.5;
-  color: #191916;
-  background: #F3EDE1;
+  color-scheme: light;
+  color: var(--text-strong);
+  background: var(--bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 
+  /* Brand constants (shared by every page). */
   --cream: #F3EDE1;
   --charcoal: #191916;
   --orange: #E97836;
@@ -19,6 +20,262 @@
   --success: #567B59;
   --warning: #D99A36;
   --danger: #C94B3C;
+
+  /* Channel values for translucent theme surfaces. */
+  --bg-rgb: 243 237 225;
+  --surface-rgb: 252 250 245;
+  --accent-rgb: 233 120 54;
+  --success-rgb: 86 123 89;
+
+  /* Themed surfaces. */
+  --bg: #F3EDE1;
+  --bg-subtle: #F8F4EB;
+  --surface: #FCFAF5;
+  --surface-raised: #FFFFFF;
+  --surface-hover: #F2EBDF;
+  --surface-sunken: #FBF7EF;
+  --surface-tint: #F1ECE2;
+
+  /* Themed contrast panel (dark card inside a light page). */
+  --contrast-surface: #24241F;
+  --contrast-text: #F4EFE5;
+  --contrast-muted: #BDB8AE;
+  --contrast-subtle: #989289;
+  --contrast-border: #393831;
+
+  /* Themed text scale. */
+  --text-strong: #191916;
+  --text-body: #4C483F;
+  --text-muted: #6D675D;
+  --text-subtle: #8B8478;
+  --text-faint: #999287;
+
+  /* Themed borders. */
+  --border: #E8E0D3;
+  --border-strong: #E2D9CA;
+  --border-soft: #F0EADE;
+
+  /* Accent family. */
+  --accent: #E97836;
+  --accent-hover: #D96527;
+  --accent-strong: #B9622F;
+  --accent-deep: #8D4A22;
+  --accent-soft: #F3E3D6;
+  --accent-soft-strong: #F1E8DB;
+  --accent-soft-text: #9A5B30;
+  --accent-border: #E7A17A;
+
+  /* Success family. */
+  --success-strong: #4B6A4D;
+  --success-soft: #E7EDDF;
+  --success-soft-strong: #EEF3E9;
+  --success-soft-text: #496848;
+  --success-border: #C9D9C2;
+
+  /* Warning family. */
+  --warning-strong: #B17C24;
+  --warning-deep: #80601D;
+  --warning-soft: #F5ECD7;
+  --warning-soft-text: #96701F;
+  --warning-border: #EAD7B7;
+
+  /* Danger family. */
+  --danger-strong: #B34B3F;
+  --danger-deep: #A8483D;
+  --danger-soft: #F5E1DC;
+  --danger-soft-strong: #FBEEEB;
+  --danger-soft-text: #A5453A;
+  --danger-border: #EBC7C0;
+
+  /* Neutral tint. */
+  --neutral-soft: #F1ECE2;
+  --neutral-soft-text: #6D675D;
+
+  /* Info (blue) family. */
+  --info: #4A6785;
+  --info-soft: #E4EBF2;
+
+  /* Text/graphics tuned for dark panels. */
+  --contrast-accent: #E9A678;
+
+  /* Avatar. */
+  --avatar-bg: #E6C7A9;
+  --avatar-text: #503722;
+
+  /* Effects. */
+  --ring: rgba(233, 120, 54, 0.12);
+  --ring-strong: rgba(233, 120, 54, 0.3);
+  --shadow-soft: rgba(25, 25, 22, 0.08);
+  --shadow-strong: rgba(25, 25, 22, 0.25);
+  --overlay: rgba(25, 25, 22, 0.45);
+
+  /* Sidebar chrome (dark in both themes). */
+  --sidebar-bg: #191916;
+  --sidebar-panel: #24241F;
+  --sidebar-border: #393831;
+  --sidebar-text: #F4EFE5;
+  --sidebar-nav: #BDB8AE;
+  --sidebar-muted: #A7A196;
+  --sidebar-faint: #8F8A80;
+  --sidebar-icon: #99948A;
+  --sidebar-hover: #292821;
+  --sidebar-active: #3A3028;
+  --sidebar-brand-icon: #34332D;
+  --sidebar-accent: #F2A16F;
+  --sidebar-accent-soft: #57372A;
+  --sidebar-avatar-bg: #E6C7A9;
+  --sidebar-avatar-text: #503722;
+
+  /* Landing page. */
+  --landing-shadow: rgba(25, 25, 22, 0.4);
+  --landing-shadow-strong: rgba(25, 25, 22, 0.8);
+  --landing-process-bg: #E9E1D4;
+  --landing-dark-panel: #191916;
+  --landing-dark-text: #FCFAF5;
+  --landing-inset-highlight: rgba(255, 255, 255, 0.8);
+
+  /* Hero product preview (always a dark panel). */
+  --preview-shell-start: #24241F;
+  --preview-shell-end: #151512;
+  --preview-body: #1C1C18;
+  --preview-alert: #2F2F28;
+  --preview-border-strong: #5A4A3A;
+  --preview-live: #B6C59C;
+  --preview-dot-accent: #8A5C42;
+  --preview-accent-soft: #4B3C2B;
+
+  --theme-transition: background-color 0.25s ease, border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Channel values for translucent theme surfaces. */
+  --bg-rgb: 18 17 13;
+  --surface-rgb: 30 28 21;
+  --accent-rgb: 240 138 75;
+  --success-rgb: 127 165 124;
+
+  /* Themed surfaces. */
+  --bg: #12110D;
+  --bg-subtle: #181710;
+  --surface: #1E1C15;
+  --surface-raised: #24221A;
+  --surface-hover: #2A271E;
+  --surface-sunken: #1A1812;
+  --surface-tint: #262319;
+
+  /* Contrast panel. */
+  --contrast-surface: #2B281F;
+  --contrast-text: #F4EFE5;
+  --contrast-muted: #D9D1C2;
+  --contrast-subtle: #A9A192;
+  --contrast-border: #45402F;
+
+  /* Text scale. */
+  --text-strong: #F4EFE5;
+  --text-body: #D8D1C3;
+  --text-muted: #B3AC9E;
+  --text-subtle: #9A9386;
+  --text-faint: #857E71;
+
+  /* Borders. */
+  --border: #302C22;
+  --border-strong: #3B3629;
+  --border-soft: #27241C;
+
+  /* Accent family. */
+  --accent: #F08A4B;
+  --accent-hover: #F79A5F;
+  --accent-strong: #F2A16F;
+  --accent-deep: #F6BE97;
+  --accent-soft: #33261B;
+  --accent-soft-strong: #3C2D20;
+  --accent-soft-text: #F1B183;
+  --accent-border: #8A5E3F;
+
+  /* Success family. */
+  --success: #7FA57C;
+  --success-strong: #98BD92;
+  --success-soft: #1F2A1C;
+  --success-soft-strong: #243021;
+  --success-soft-text: #A9C7A1;
+  --success-border: #3A4C35;
+
+  /* Warning family. */
+  --warning: #D9A54A;
+  --warning-strong: #E3BE72;
+  --warning-deep: #F0D79A;
+  --warning-soft: #302816;
+  --warning-soft-text: #E7C57E;
+  --warning-border: #574424;
+
+  /* Danger family. */
+  --danger: #D96A5B;
+  --danger-strong: #E28D80;
+  --danger-deep: #F2B0A7;
+  --danger-soft: #33201C;
+  --danger-soft-strong: #3A2521;
+  --danger-soft-text: #EFA096;
+  --danger-border: #5C352E;
+
+  /* Neutral tint. */
+  --neutral-soft: #2A271F;
+  --neutral-soft-text: #BDB6A8;
+
+  /* Info (blue) family. */
+  --info: #8FB0D1;
+  --info-soft: #1F2833;
+
+  /* Text/graphics tuned for dark panels. */
+  --contrast-accent: #F1B183;
+
+  /* Avatar. */
+  --avatar-bg: #6E4C34;
+  --avatar-text: #F6DFC9;
+
+  /* Effects. */
+  --ring: rgba(240, 138, 75, 0.25);
+  --ring-strong: rgba(240, 138, 75, 0.45);
+  --shadow-soft: rgba(0, 0, 0, 0.35);
+  --shadow-strong: rgba(0, 0, 0, 0.55);
+  --overlay: rgba(0, 0, 0, 0.65);
+
+  /* Sidebar chrome gets a little deeper to sit inside the dark page. */
+  --sidebar-bg: #0E0D0A;
+  --sidebar-panel: #171611;
+  --sidebar-border: #2A2820;
+  --sidebar-text: #F4EFE5;
+  --sidebar-nav: #C4BEB2;
+  --sidebar-muted: #A9A396;
+  --sidebar-faint: #8D877B;
+  --sidebar-icon: #8D877B;
+  --sidebar-hover: #1F1D17;
+  --sidebar-active: #33271F;
+  --sidebar-brand-icon: #26241C;
+  --sidebar-accent: #F2A16F;
+  --sidebar-accent-soft: #57372A;
+  --sidebar-avatar-bg: #6E4C34;
+  --sidebar-avatar-text: #F6DFC9;
+
+  /* Landing page. */
+  --landing-shadow: rgba(0, 0, 0, 0.55);
+  --landing-shadow-strong: rgba(0, 0, 0, 0.7);
+  --landing-process-bg: #171610;
+  --landing-dark-panel: #24211A;
+  --landing-dark-text: #F8F3E9;
+  --landing-inset-highlight: rgba(255, 255, 255, 0.05);
+
+  /* Hero product preview (always a dark panel). */
+  --preview-shell-start: #26231B;
+  --preview-shell-end: #121110;
+  --preview-body: #14130F;
+  --preview-alert: #2A2620;
+  --preview-border-strong: #574433;
+  --preview-live: #A9C7A1;
+  --preview-dot-accent: #C98D61;
+  --preview-accent-soft: #4A3726;
 }
 
 * {
@@ -29,6 +286,9 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  background: var(--bg);
+  color: var(--text-strong);
+  transition: var(--theme-transition);
 }
 
 button, input, select, textarea {
@@ -47,6 +307,28 @@ a {
 ::selection {
   background: #E97836;
   color: white;
+}
+
+/*
+ * Dashboard views were written with hard-coded colours originally. They now
+ * read theme tokens, so animate colour changes when the theme is toggled.
+ */
+.dashboard-shell,
+.dashboard-shell * {
+  transition: background-color 0.25s ease, border-color 0.25s ease,
+    color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.dashboard-shell input::placeholder,
+.dashboard-shell textarea::placeholder {
+  color: var(--text-faint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-shell,
+  .dashboard-shell * {
+    transition: none;
+  }
 }
 
 .page-container {

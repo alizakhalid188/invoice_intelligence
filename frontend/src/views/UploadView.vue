@@ -3,7 +3,6 @@ import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import {
   AlertTriangle,
-  BrainCircuit,
   Building2,
   CheckCircle2,
   Download,
@@ -484,64 +483,6 @@ function issueLabel(issue: UploadIssue): string {
           </button>
         </div>
       </section>
-
-      <aside class="side-stack">
-        <section class="card how-card">
-          <h2>What happens next</h2>
-          <ol class="steps">
-            <li>
-              <span class="step-number">1</span>
-              <div>
-                <strong>Validation</strong>
-                <p>Rows and PDF fields are checked for required values, valid dates and duplicate invoices.</p>
-              </div>
-            </li>
-            <li>
-              <span class="step-number">2</span>
-              <div>
-                <strong>Model scoring</strong>
-                <p>The logistic regression model assigns a risk score and level to each invoice.</p>
-              </div>
-            </li>
-            <li>
-              <span class="step-number">3</span>
-              <div>
-                <strong>Report</strong>
-                <p>A complete risk report is generated, ready to download as CSV or JSON.</p>
-              </div>
-            </li>
-          </ol>
-        </section>
-
-        <section class="card model-card">
-          <span class="model-icon"><BrainCircuit :size="22" /></span>
-          <div>
-            <strong>Logistic Regression</strong>
-            <p>Trained fraud-risk classifier</p>
-          </div>
-          <span class="model-status">
-            <CheckCircle2 :size="14" /> Active
-          </span>
-        </section>
-
-        <section class="card required-card">
-          <h2>Required fields</h2>
-          <div class="required-list">
-            <code>vendor_name</code>
-            <code>invoice_number</code>
-            <code>invoice_date</code>
-            <code>amount</code>
-          </div>
-          <p>
-            Optional: <code>due_date</code>, <code>tax_amount</code>,
-            <code>vendor_email</code> and <code>tax_number</code>.
-          </p>
-          <p>
-            For PDFs these fields are read automatically from the invoice text.
-            Upload one invoice per PDF; scanned image-only PDFs need OCR first.
-          </p>
-        </section>
-      </aside>
     </div>
 
     <section v-else class="report">
@@ -775,7 +716,7 @@ function issueLabel(issue: UploadIssue): string {
 }
 
 .eyebrow {
-  color: #a45c32;
+  color: var(--accent-strong);
   font-size: 12px;
   font-weight: 750;
   letter-spacing: 1.6px;
@@ -790,22 +731,21 @@ function issueLabel(issue: UploadIssue): string {
 .page-head p {
   max-width: 640px;
   margin: 0;
-  color: var(--muted);
+  color: var(--text-muted);
   font-size: 15px;
   line-height: 1.6;
 }
 
 .upload-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.8fr);
-  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
 }
 
 .card {
-  border: 1px solid #e5ddcf;
+  border: 1px solid var(--border);
   border-radius: 16px;
-  background: var(--off-white);
+  background: var(--surface);
 }
 
 .upload-card {
@@ -820,9 +760,9 @@ function issueLabel(issue: UploadIssue): string {
   gap: 10px;
   min-height: 320px;
   padding: 38px 26px;
-  border: 2px dashed #d9cdb9;
+  border: 2px dashed var(--border-strong);
   border-radius: 14px;
-  background: #faf6ed;
+  background: var(--surface);
   text-align: center;
   cursor: pointer;
   transition: border-color 0.2s ease, background 0.2s ease;
@@ -830,19 +770,19 @@ function issueLabel(issue: UploadIssue): string {
 
 .dropzone:hover,
 .dropzone.dragging {
-  border-color: var(--orange);
-  background: #fdf2e7;
+  border-color: var(--accent);
+  background: var(--warning-soft);
 }
 
 .dropzone:focus-visible {
-  outline: 3px solid rgba(233, 120, 54, 0.3);
+  outline: 3px solid var(--ring-strong);
   outline-offset: 3px;
 }
 
 .dropzone.filled {
   min-height: 240px;
-  border-color: #7d9a72;
-  background: #f4f8ef;
+  border-color: var(--success);
+  background: var(--success-soft-strong);
 }
 
 .file-input {
@@ -855,8 +795,8 @@ function issueLabel(issue: UploadIssue): string {
   width: 62px;
   height: 62px;
   border-radius: 16px;
-  background: #f3e3d6;
-  color: #b9622f;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
 }
 
 .dropzone h2 {
@@ -867,12 +807,12 @@ function issueLabel(issue: UploadIssue): string {
 
 .dropzone p {
   margin: 0;
-  color: var(--muted);
+  color: var(--text-muted);
   font-size: 14px;
 }
 
 .browse-link {
-  color: #b85e2c;
+  color: var(--accent-strong);
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -888,10 +828,10 @@ function issueLabel(issue: UploadIssue): string {
 
 .format-chips span {
   padding: 6px 12px;
-  border: 1px solid #e5ddcf;
+  border: 1px solid var(--border);
   border-radius: 999px;
-  background: #fffdf8;
-  color: #857f74;
+  background: var(--surface);
+  color: var(--text-subtle);
   font-size: 12px;
   font-weight: 650;
 }
@@ -902,9 +842,9 @@ function issueLabel(issue: UploadIssue): string {
   gap: 13px;
   margin-top: 18px;
   padding: 14px 16px;
-  border: 1px solid #e0e7d8;
+  border: 1px solid var(--success-border);
   border-radius: 12px;
-  background: #f6f9f2;
+  background: var(--success-soft);
 }
 
 .file-icon {
@@ -913,8 +853,8 @@ function issueLabel(issue: UploadIssue): string {
   width: 42px;
   height: 42px;
   border-radius: 10px;
-  background: #e5eedd;
-  color: #567b59;
+  background: var(--success-soft);
+  color: var(--success);
 }
 
 .file-meta {
@@ -933,7 +873,7 @@ function issueLabel(issue: UploadIssue): string {
 }
 
 .file-meta small {
-  color: var(--muted);
+  color: var(--text-muted);
   font-size: 12.5px;
 }
 
@@ -944,12 +884,12 @@ function issueLabel(issue: UploadIssue): string {
   border: 0;
   border-radius: 8px;
   background: transparent;
-  color: #8a8479;
+  color: var(--text-subtle);
 }
 
 .icon-button:hover {
-  background: #e8e4dc;
-  color: #3b3a34;
+  background: var(--surface-tint);
+  color: var(--text-strong);
 }
 
 .alert {
@@ -964,9 +904,9 @@ function issueLabel(issue: UploadIssue): string {
 }
 
 .alert.error {
-  border: 1px solid #ebc7c0;
-  background: #fbeeeb;
-  color: #a5453a;
+  border: 1px solid var(--danger-border);
+  background: var(--danger-soft-strong);
+  color: var(--danger-soft-text);
 }
 
 .upload-actions {
@@ -990,18 +930,18 @@ function issueLabel(issue: UploadIssue): string {
   height: 8px;
   overflow: hidden;
   border-radius: 999px;
-  background: #ece5d9;
+  background: var(--surface-tint);
 }
 
 .progress-fill {
   height: 100%;
   border-radius: 999px;
-  background: var(--orange);
+  background: var(--accent);
   transition: width 0.25s ease;
 }
 
 .progress-block small {
-  color: var(--muted);
+  color: var(--text-muted);
   font-size: 12.5px;
 }
 
@@ -1019,156 +959,37 @@ function issueLabel(issue: UploadIssue): string {
 }
 
 .primary-button {
-  border: 1px solid var(--orange);
-  background: var(--orange);
+  border: 1px solid var(--accent);
+  background: var(--accent);
   color: #fff;
 }
 
 .primary-button:hover:not(:disabled) {
-  background: #d96527;
+  background: var(--accent-hover);
   transform: translateY(-1px);
 }
 
 .primary-button:disabled {
-  border-color: #dccfc0;
-  background: #e3d9cc;
-  color: #a39b8f;
+  border-color: var(--border-strong);
+  background: var(--surface-tint);
+  color: var(--text-faint);
   cursor: not-allowed;
 }
 
 .ghost-button {
-  border: 1px solid #ddd3c3;
-  background: #faf7f0;
-  color: #4c483f;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-body);
 }
 
 .ghost-button:hover {
-  background: #f0eae0;
+  background: var(--surface-hover);
 }
 
-.side-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-.how-card,
-.required-card {
-  padding: 22px;
-}
-
-.how-card h2,
-.required-card h2,
 .section-heading h2 {
   margin: 0 0 6px;
   font-size: 18px;
   letter-spacing: -0.35px;
-}
-
-.steps {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  margin: 18px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.steps li {
-  display: flex;
-  gap: 13px;
-}
-
-.step-number {
-  display: grid;
-  place-items: center;
-  flex: 0 0 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: #f3e3d6;
-  color: #b9622f;
-  font-size: 13px;
-  font-weight: 750;
-}
-
-.steps strong {
-  font-size: 14px;
-}
-
-.steps p {
-  margin: 4px 0 0;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.55;
-}
-
-.model-card {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  padding: 18px 20px;
-}
-
-.model-icon {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 11px;
-  background: #ece4f4;
-  color: #7c5aa6;
-}
-
-.model-card div {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.model-card strong {
-  font-size: 14px;
-}
-
-.model-card p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 12.5px;
-}
-
-.model-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 6px 10px;
-  border-radius: 999px;
-  background: #e7eddf;
-  color: #567b59;
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.required-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 14px 0 12px;
-}
-
-.required-list code,
-.required-card p code {
-  padding: 5px 9px;
-  border-radius: 7px;
-  background: #f1ece2;
-  color: #6b513a;
-  font-size: 12.5px;
-}
-
-.required-card p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 2;
 }
 
 .report {
@@ -1198,8 +1019,8 @@ function issueLabel(issue: UploadIssue): string {
   flex: 0 0 48px;
   height: 48px;
   border-radius: 13px;
-  background: #e7eddf;
-  color: #567b59;
+  background: var(--success-soft);
+  color: var(--success);
 }
 
 .report-title h2 {
@@ -1210,7 +1031,7 @@ function issueLabel(issue: UploadIssue): string {
 
 .report-title p {
   margin: 0;
-  color: var(--muted);
+  color: var(--text-muted);
   font-size: 14px;
 }
 
@@ -1241,11 +1062,11 @@ function issueLabel(issue: UploadIssue): string {
   border-radius: 10px;
 }
 
-.summary-icon.neutral { background: #f3e3d6; color: #b9622f; }
-.summary-icon.success { background: #e7eddf; color: #567b59; }
-.summary-icon.danger { background: #f5e1dc; color: #b34b3f; }
-.summary-icon.warning { background: #f5ecd7; color: #a47723; }
-.summary-icon.muted { background: #ece8e0; color: #7d776c; }
+.summary-icon.neutral { background: var(--accent-soft); color: var(--accent-strong); }
+.summary-icon.success { background: var(--success-soft); color: var(--success); }
+.summary-icon.danger { background: var(--danger-soft); color: var(--danger-strong); }
+.summary-icon.warning { background: var(--warning-soft); color: var(--warning-soft-text); }
+.summary-icon.muted { background: var(--surface-tint); color: var(--text-subtle); }
 
 .summary-card > div {
   display: flex;
@@ -1255,7 +1076,7 @@ function issueLabel(issue: UploadIssue): string {
 }
 
 .summary-label {
-  color: var(--muted);
+  color: var(--text-muted);
   font-size: 13px;
 }
 
@@ -1266,7 +1087,7 @@ function issueLabel(issue: UploadIssue): string {
 }
 
 .summary-card small {
-  color: #999287;
+  color: var(--text-faint);
   font-size: 12px;
 }
 
@@ -1285,15 +1106,15 @@ function issueLabel(issue: UploadIssue): string {
 
 .section-heading p {
   margin: 0;
-  color: var(--muted);
+  color: var(--text-muted);
   font-size: 13.5px;
 }
 
 .section-badge {
   padding: 6px 11px;
-  border: 1px solid #e5ddcf;
+  border: 1px solid var(--border);
   border-radius: 999px;
-  color: #857f74;
+  color: var(--text-subtle);
   font-size: 12px;
   font-weight: 650;
   white-space: nowrap;
@@ -1306,7 +1127,7 @@ function issueLabel(issue: UploadIssue): string {
   margin: 20px 0 18px;
   overflow: hidden;
   border-radius: 999px;
-  background: #f0ebe1;
+  background: var(--surface-hover);
 }
 
 .distribution-bar span {
@@ -1315,9 +1136,9 @@ function issueLabel(issue: UploadIssue): string {
   transition: flex 0.3s ease;
 }
 
-.low-bar { background: #78916a; }
-.medium-bar { background: #d99a36; }
-.high-bar { background: #c94b3c; }
+.low-bar { background: var(--success); }
+.medium-bar { background: var(--warning); }
+.high-bar { background: var(--danger); }
 
 .distribution-legend {
   display: flex;
@@ -1333,7 +1154,7 @@ function issueLabel(issue: UploadIssue): string {
 }
 
 .distribution-legend span {
-  color: #6e695f;
+  color: var(--text-muted);
 }
 
 .distribution-legend strong {
@@ -1341,7 +1162,7 @@ function issueLabel(issue: UploadIssue): string {
 }
 
 .distribution-legend small {
-  color: #918b80;
+  color: var(--text-subtle);
 }
 
 .dot {
@@ -1350,9 +1171,9 @@ function issueLabel(issue: UploadIssue): string {
   border-radius: 50%;
 }
 
-.low-dot { background: #78916a; }
-.medium-dot { background: #d99a36; }
-.high-dot { background: #c94b3c; }
+.low-dot { background: var(--success); }
+.medium-dot { background: var(--warning); }
+.high-dot { background: var(--danger); }
 
 .table-card {
   padding-bottom: 8px;
@@ -1371,12 +1192,12 @@ table {
 }
 
 thead {
-  background: #f5f0e7;
+  background: var(--surface-tint);
 }
 
 th {
   padding: 12px 14px;
-  color: #8d867a;
+  color: var(--text-subtle);
   font-size: 11.5px;
   font-weight: 750;
   letter-spacing: 0.6px;
@@ -1385,19 +1206,19 @@ th {
 
 td {
   padding: 14px;
-  border-top: 1px solid #eee8de;
-  color: #797368;
+  border-top: 1px solid var(--border);
+  color: var(--text-subtle);
   font-size: 13px;
   vertical-align: middle;
 }
 
 .invoice-cell {
-  color: #9a572f;
+  color: var(--accent-deep);
   font-weight: 700;
 }
 
 .strong-cell {
-  color: #292822;
+  color: var(--text-strong);
   font-weight: 650;
 }
 
@@ -1411,7 +1232,7 @@ td {
 .score-cell > span:last-child {
   font-size: 12.5px;
   font-weight: 650;
-  color: #4c483f;
+  color: var(--text-body);
 }
 
 .score-bar {
@@ -1420,7 +1241,7 @@ td {
   height: 7px;
   overflow: hidden;
   border-radius: 999px;
-  background: #eee8de;
+  background: var(--border);
 }
 
 .score-bar i {
@@ -1429,9 +1250,9 @@ td {
   border-radius: 999px;
 }
 
-.score-bar i.low { background: #78916a; }
-.score-bar i.medium { background: #d99a36; }
-.score-bar i.high { background: #c94b3c; }
+.score-bar i.low { background: var(--success); }
+.score-bar i.medium { background: var(--warning); }
+.score-bar i.high { background: var(--danger); }
 
 .risk-badge {
   padding: 5px 9px;
@@ -1440,9 +1261,9 @@ td {
   font-weight: 700;
 }
 
-.risk-badge.high { background: #f5e1dc; color: #b34b3f; }
-.risk-badge.medium { background: #f5ecd7; color: #a47723; }
-.risk-badge.low { background: #e7eddf; color: #567b59; }
+.risk-badge.high { background: var(--danger-soft); color: var(--danger-strong); }
+.risk-badge.medium { background: var(--warning-soft); color: var(--warning-soft-text); }
+.risk-badge.low { background: var(--success-soft); color: var(--success); }
 
 .prediction-badge {
   padding: 5px 9px;
@@ -1451,8 +1272,8 @@ td {
   font-weight: 650;
 }
 
-.prediction-badge.normal { background: #eef3e9; color: #567b59; }
-.prediction-badge.suspicious { background: #fae9e4; color: #b34b3f; }
+.prediction-badge.normal { background: var(--success-soft-strong); color: var(--success); }
+.prediction-badge.suspicious { background: var(--danger-soft-strong); color: var(--danger-strong); }
 
 .vendor-check {
   display: inline-flex;
@@ -1465,8 +1286,8 @@ td {
   white-space: nowrap;
 }
 
-.vendor-check.registered { background: #e7eddf; color: #4b6a4d; }
-.vendor-check.unknown { background: #f5e1dc; color: #a8483d; }
+.vendor-check.registered { background: var(--success-soft); color: var(--success-strong); }
+.vendor-check.unknown { background: var(--danger-soft); color: var(--danger-soft-text); }
 
 .indicator-list {
   display: flex;
@@ -1477,21 +1298,21 @@ td {
 
 .indicator-chip {
   padding: 4px 8px;
-  border: 1px solid #eadfd0;
+  border: 1px solid var(--border);
   border-radius: 999px;
-  background: #faf6ee;
-  color: #8a6a4c;
+  background: var(--surface);
+  color: var(--accent-soft-text);
   font-size: 11.5px;
 }
 
 .muted-cell {
-  color: #a8a196;
+  color: var(--text-faint);
   font-size: 12.5px;
 }
 
 .empty-row {
   padding: 28px 14px;
-  color: #918b80;
+  color: var(--text-subtle);
   text-align: center;
   font-size: 13.5px;
 }
@@ -1527,15 +1348,15 @@ td {
   gap: 9px;
   padding: 10px 12px;
   border-radius: 9px;
-  background: #f7f3eb;
-  color: #6e695f;
+  background: var(--surface);
+  color: var(--text-muted);
   font-size: 12.5px;
   line-height: 1.5;
 }
 
 .issue-row {
   flex: 0 0 auto;
-  color: #a45c32;
+  color: var(--accent-strong);
   font-weight: 700;
 }
 
@@ -1545,7 +1366,7 @@ td {
   gap: 8px;
   margin: 0;
   padding: 0 4px;
-  color: #918b80;
+  color: var(--text-subtle);
   font-size: 12.5px;
 }
 
@@ -1577,9 +1398,7 @@ td {
   .upload-card,
   .risk-card,
   .table-card,
-  .issues-card,
-  .how-card,
-  .required-card {
+  .issues-card {
     padding: 17px;
   }
 

@@ -33,7 +33,7 @@ onMounted(() => {
 </template>
 
 <style scoped>
-.dashboard-shell { min-height: 100vh; background: var(--cream); }
+.dashboard-shell { min-height: 100vh; background: var(--bg); }
 .dashboard-main { min-height: 100vh; margin-left: 258px; }
 .dashboard-content { max-width: 1600px; margin: 0 auto; padding: 32px 34px 55px; }
 @media (max-width: 760px) {

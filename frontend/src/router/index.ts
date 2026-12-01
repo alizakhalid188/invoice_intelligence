@@ -13,6 +13,7 @@ import VendorsView from '../views/VendorsView.vue'
 import ModelPerformanceView from '../views/ModelPerformanceView.vue'
 import AuditReviewsView from '../views/AuditReviewsView.vue'
 import NotificationsView from '../views/NotificationsView.vue'
+import ProfileView from '../views/ProfileView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -39,6 +40,7 @@ const router = createRouter({
         { path: 'model-performance', name: 'model-performance', component: ModelPerformanceView },
         { path: 'audit-reviews', name: 'audit-reviews', component: AuditReviewsView },
         { path: 'notifications', name: 'notifications', component: NotificationsView },
+        { path: 'profile', name: 'profile', component: ProfileView },
       ],
     },
   ],

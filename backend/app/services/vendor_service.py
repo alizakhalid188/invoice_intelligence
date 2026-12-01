@@ -173,6 +173,28 @@ def delete_vendor(db: Session, company_id: int, vendor_id: int) -> None:
     db.commit()
 
 
+def registered_vendor_keys(
+    db: Session,
+    company_id: int,
+    vendor_keys: set[str] | None = None,
+) -> set[str]:
+    """Return the registry's normalised vendor keys for a company.
+
+    Passing ``vendor_keys`` restricts the lookup to the keys actually present
+    on the invoices being displayed, which keeps the query bounded.
+    """
+
+    if vendor_keys is not None and not vendor_keys:
+        return set()
+
+    query = db.query(Vendor.vendor_key).filter(Vendor.company_id == company_id)
+
+    if vendor_keys is not None:
+        query = query.filter(Vendor.vendor_key.in_(vendor_keys))
+
+    return {key for (key,) in query.all()}
+
+
 def list_vendors(
     db: Session,
     company_id: int,

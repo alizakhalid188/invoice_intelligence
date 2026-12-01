@@ -1,8 +1,10 @@
 """Audit queue and human review decisions.
 
 An audit review is the company's verdict on an invoice. The queue contains the
-invoices the model considers risky (High/Medium) plus anything already marked as
-flagged, so a reviewer always starts with the records that matter most.
+invoices the model considers risky (High/Medium), anything already marked as
+flagged, and any invoice whose vendor check raised a risk indicator (for
+example an unregistered, blocked or inactive vendor), so a reviewer always
+starts with the records that matter most.
 
 A resolved decision (``approved`` or ``rejected``) is real ground truth for the
 model performance view; ``flagged`` means "needs more information" and is
@@ -17,21 +19,69 @@ from fastapi import HTTPException, status
 from sqlalchemy import func, or_
 from sqlalchemy.orm import Session
 
-from app.models import AuditReview, Invoice, InvoiceStatus
+from app.models import AuditReview, Invoice, InvoiceStatus, RiskLevel
 from app.schemas.audit import AuditReviewCreate
 from app.services.model_service import RESOLVED_DECISIONS
+from app.services.vendor_service import registered_vendor_keys
 
 
 RISKY_LEVELS = ("High", "Medium")
 
+# Vendor verification runs alongside the model and only appends indicators, so
+# an unregistered, blocked or inactive vendor can sit on an invoice whose model
+# risk level is Low. These indicators make such invoices reviewable anyway.
+VENDOR_RISK_INDICATORS = (
+    "Vendor is not registered",
+    "Vendor is blocked",
+    "Vendor is inactive",
+    "Vendor name does not match registered record",
+)
+
+
+def _vendor_risk_invoice_ids(db: Session, company_id: int) -> set[int]:
+    """Invoice ids that carry a vendor-verification risk indicator.
+
+    Only invoices outside the model's risky levels are scanned: High/Medium
+    and flagged invoices are already in the queue. Indicators are stored as
+    JSON, so they are inspected in Python to stay database-portable.
+    """
+
+    rows = (
+        db.query(Invoice.id, Invoice.risk_indicators)
+        .filter(
+            Invoice.company_id == company_id,
+            Invoice.risk_indicators.is_not(None),
+            Invoice.status != InvoiceStatus.FLAGGED.value,
+            or_(
+                Invoice.risk_level.is_(None),
+                Invoice.risk_level == RiskLevel.LOW.value,
+            ),
+        )
+        .all()
+    )
+
+    return {
+        invoice_id
+        for invoice_id, indicators in rows
+        if isinstance(indicators, list)
+        and any(indicator in VENDOR_RISK_INDICATORS for indicator in indicators)
+    }
+
 
 def _scope(db: Session, company_id: int, search: str | None, risk_level: str | None):
+    conditions = [
+        Invoice.risk_level.in_(RISKY_LEVELS),
+        Invoice.status == InvoiceStatus.FLAGGED.value,
+    ]
+
+    vendor_risk_ids = _vendor_risk_invoice_ids(db, company_id)
+
+    if vendor_risk_ids:
+        conditions.append(Invoice.id.in_(vendor_risk_ids))
+
     query = db.query(Invoice).filter(
         Invoice.company_id == company_id,
-        or_(
-            Invoice.risk_level.in_(RISKY_LEVELS),
-            Invoice.status == InvoiceStatus.FLAGGED.value,
-        ),
+        or_(*conditions),
     )
 
     if risk_level:
@@ -138,6 +188,17 @@ def build_audit_queue(
         .limit(limit)
         .all()
     )
+
+    # The registry is authoritative and can change after ingestion, so the
+    # registration flag is computed per request (as the invoices view does).
+    registered_keys = registered_vendor_keys(
+        db,
+        company_id,
+        {invoice.vendor_key for invoice in items},
+    )
+
+    for invoice in items:
+        setattr(invoice, "vendor_registered", invoice.vendor_key in registered_keys)
 
     return {
         "total": int(total),

@@ -34,27 +34,7 @@ class InvoiceStatus(str, Enum):
 
 
 class Invoice(Base):
-    """Single denormalised invoice entity.
-
-    Every field needed to ingest, score, explain and audit an invoice lives on
-    this one table: vendor identity, invoice attributes, the engineered model
-    features and the model output. A separate vendor-history table forced a join
-    on every scoring and dashboard query, while vendor identity is really an
-    attribute of the invoice for this workload. (The ``vendors`` registry is a
-    separate concern: it records which suppliers are approved for
-    verification, not invoice history.)
-
-    Scalability notes:
-
-    * ``vendor_key`` / ``invoice_number_key`` are normalised lookup columns so
-      deduplication is case-insensitive and indexable.
-    * The unique constraint stops duplicate invoices at the database level,
-      even if two uploads race each other.
-    * Composite indexes cover the two hot paths: vendor history
-      (``vendor_key`` + ``invoice_date``) and the dashboard
-      (``status`` + ``invoice_date``).
-    """
-
+   
     __tablename__ = "invoices"
 
     __table_args__ = (

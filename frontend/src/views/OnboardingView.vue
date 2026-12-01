@@ -8,6 +8,7 @@ import {
   Building2,
   Check,
   ChevronRight,
+  Globe2,
   Loader2,
   LockKeyhole,
   Mail,
@@ -40,19 +41,229 @@ const industries = [
   'Other',
 ]
 
-const countries = [
+const commonCountries = [
   'Kenya',
   'Nigeria',
-  'South Africa',
   'Ghana',
+  'South Africa',
   'Uganda',
   'Tanzania',
   'Rwanda',
+  'Egypt',
+  'Pakistan',
+  'India',
+  'United Arab Emirates',
+  'Saudi Arabia',
+  'United Kingdom',
+  'United States',
+  'Canada',
+  'Australia',
+]
+
+const allCountries = [
+  'Afghanistan',
+  'Albania',
+  'Algeria',
+  'Andorra',
+  'Angola',
+  'Antigua and Barbuda',
+  'Argentina',
+  'Armenia',
+  'Australia',
+  'Austria',
+  'Azerbaijan',
+  'Bahamas',
+  'Bahrain',
+  'Bangladesh',
+  'Barbados',
+  'Belarus',
+  'Belgium',
+  'Belize',
+  'Benin',
+  'Bhutan',
+  'Bolivia',
+  'Bosnia and Herzegovina',
+  'Botswana',
+  'Brazil',
+  'Brunei',
+  'Bulgaria',
+  'Burkina Faso',
+  'Burundi',
+  'Cabo Verde',
+  'Cambodia',
+  'Cameroon',
+  'Canada',
+  'Central African Republic',
+  'Chad',
+  'Chile',
+  'China',
+  'Colombia',
+  'Comoros',
+  'Congo',
+  'Costa Rica',
+  "Côte d'Ivoire",
+  'Croatia',
+  'Cuba',
+  'Cyprus',
+  'Czechia',
+  'Democratic Republic of the Congo',
+  'Denmark',
+  'Djibouti',
+  'Dominica',
+  'Dominican Republic',
+  'Ecuador',
+  'Egypt',
+  'El Salvador',
+  'Equatorial Guinea',
+  'Eritrea',
+  'Estonia',
+  'Eswatini',
+  'Ethiopia',
+  'Fiji',
+  'Finland',
+  'France',
+  'Gabon',
+  'Gambia',
+  'Georgia',
+  'Germany',
+  'Ghana',
+  'Greece',
+  'Grenada',
+  'Guatemala',
+  'Guinea',
+  'Guinea-Bissau',
+  'Guyana',
+  'Haiti',
+  'Honduras',
+  'Hungary',
+  'Iceland',
+  'India',
+  'Indonesia',
+  'Iran',
+  'Iraq',
+  'Ireland',
+  'Israel',
+  'Italy',
+  'Jamaica',
+  'Japan',
+  'Jordan',
+  'Kazakhstan',
+  'Kenya',
+  'Kiribati',
+  'Kuwait',
+  'Kyrgyzstan',
+  'Laos',
+  'Latvia',
+  'Lebanon',
+  'Lesotho',
+  'Liberia',
+  'Libya',
+  'Liechtenstein',
+  'Lithuania',
+  'Luxembourg',
+  'Madagascar',
+  'Malawi',
+  'Malaysia',
+  'Maldives',
+  'Mali',
+  'Malta',
+  'Marshall Islands',
+  'Mauritania',
+  'Mauritius',
+  'Mexico',
+  'Micronesia',
+  'Moldova',
+  'Monaco',
+  'Mongolia',
+  'Montenegro',
+  'Morocco',
+  'Mozambique',
+  'Myanmar',
+  'Namibia',
+  'Nauru',
+  'Nepal',
+  'Netherlands',
+  'New Zealand',
+  'Nicaragua',
+  'Niger',
+  'Nigeria',
+  'North Korea',
+  'North Macedonia',
+  'Norway',
+  'Oman',
+  'Pakistan',
+  'Palau',
+  'Palestine',
+  'Panama',
+  'Papua New Guinea',
+  'Paraguay',
+  'Peru',
+  'Philippines',
+  'Poland',
+  'Portugal',
+  'Qatar',
+  'Romania',
+  'Russia',
+  'Rwanda',
+  'Saint Kitts and Nevis',
+  'Saint Lucia',
+  'Saint Vincent and the Grenadines',
+  'Samoa',
+  'San Marino',
+  'São Tomé and Príncipe',
+  'Saudi Arabia',
+  'Senegal',
+  'Serbia',
+  'Seychelles',
+  'Sierra Leone',
+  'Singapore',
+  'Slovakia',
+  'Slovenia',
+  'Solomon Islands',
+  'Somalia',
+  'South Africa',
+  'South Korea',
+  'South Sudan',
+  'Spain',
+  'Sri Lanka',
+  'Sudan',
+  'Suriname',
+  'Sweden',
+  'Switzerland',
+  'Syria',
+  'Taiwan',
+  'Tajikistan',
+  'Tanzania',
+  'Thailand',
+  'Timor-Leste',
+  'Togo',
+  'Tonga',
+  'Trinidad and Tobago',
+  'Tunisia',
+  'Turkey',
+  'Turkmenistan',
+  'Tuvalu',
+  'Uganda',
+  'Ukraine',
   'United Arab Emirates',
   'United Kingdom',
   'United States',
-  'Other',
+  'Uruguay',
+  'Uzbekistan',
+  'Vanuatu',
+  'Vatican City',
+  'Venezuela',
+  'Vietnam',
+  'Yemen',
+  'Zambia',
+  'Zimbabwe',
 ]
+
+// The common list sits at the top of the dropdown, so keep it out of the
+// alphabetical list to avoid duplicate entries.
+const otherCountries = allCountries.filter(
+  (country) => !commonCountries.includes(country),
+)
 
 const invoiceVolumes = [
   '1-100',
@@ -310,14 +521,34 @@ onMounted(() => {
 
               <label>
                 <span>Country <b>*</b></span>
-                <select v-model="form.country">
-                  <option v-for="item in countries" :key="item" :value="item">
-                    {{ item }}
-                  </option>
-                </select>
+                <div class="input-with-icon">
+                  <Globe2 :size="16" />
+                  <select v-model="form.country">
+                    <optgroup label="Common countries">
+                      <option
+                        v-for="item in commonCountries"
+                        :key="`common-${item}`"
+                        :value="item"
+                      >
+                        {{ item }}
+                      </option>
+                    </optgroup>
+                    <optgroup label="All countries">
+                      <option
+                        v-for="item in otherCountries"
+                        :key="`all-${item}`"
+                        :value="item"
+                      >
+                        {{ item }}
+                      </option>
+                    </optgroup>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
                 <small v-if="fieldErrors.country" class="field-error">
                   {{ fieldErrors.country }}
                 </small>
+                <small v-else class="field-hint">Sets your tax and invoice rules.</small>
               </label>
             </div>
 
@@ -766,6 +997,23 @@ textarea {
   resize: vertical;
   min-height: 76px;
 }
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a69d90' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 14px;
+  padding-right: 36px;
+  cursor: pointer;
+}
+select optgroup {
+  color: #6d675d;
+  font-weight: 650;
+}
+select option {
+  color: var(--charcoal);
+  font-weight: 400;
+}
 input:focus,
 select:focus,
 textarea:focus {
@@ -788,6 +1036,9 @@ textarea::placeholder {
   pointer-events: none;
 }
 .input-with-icon input {
+  padding-left: 38px;
+}
+.input-with-icon select {
   padding-left: 38px;
 }
 .field-error {

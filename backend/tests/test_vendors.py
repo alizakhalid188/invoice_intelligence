@@ -322,6 +322,88 @@ def test_invoice_upload_accepts_registered_vendor(client, onboarded_company):
     assert "Vendor is not registered" not in prediction["risk_indicators"]
 
 
+def test_audit_queue_includes_unregistered_vendor_invoice(
+    client,
+    onboarded_company,
+):
+    headers = auth_headers(onboarded_company)
+
+    result = upload_invoice(
+        client,
+        headers,
+        vendor_name="Ghost Vendor",
+        invoice_number="INV-GHOST-AUDIT",
+    )
+
+    prediction = result["predictions"][0]
+
+    # The model alone sees a low-risk invoice; only the vendor check flags it.
+    assert prediction["risk_level"] == "Low"
+    assert "Vendor is not registered" in prediction["risk_indicators"]
+
+    queue = client.get("/api/audit-reviews", headers=headers).json()
+
+    assert queue["total"] == 1
+    assert queue["stats"]["needs_review"] == 1
+
+    item = queue["items"][0]
+
+    assert item["invoice"]["invoice_number"] == "INV-GHOST-AUDIT"
+    assert item["invoice"]["risk_level"] == "Low"
+    assert item["invoice"]["vendor_registered"] is False
+    assert "Vendor is not registered" in item["invoice"]["risk_indicators"]
+
+
+def test_audit_queue_includes_blocked_vendor_invoice(
+    client,
+    onboarded_company,
+):
+    headers = auth_headers(onboarded_company)
+
+    create_vendor(client, headers, status="blocked")
+
+    upload_invoice(
+        client,
+        headers,
+        vendor_name="Acme Supplies Ltd",
+        invoice_number="INV-BLOCKED-AUDIT",
+        email="accounts@acme.example",
+        tax_number="TAX-ACME-1",
+    )
+
+    queue = client.get("/api/audit-reviews", headers=headers).json()
+
+    assert queue["total"] == 1
+
+    item = queue["items"][0]
+
+    assert item["invoice"]["risk_level"] == "Low"
+    assert item["invoice"]["vendor_registered"] is True
+    assert "Vendor is blocked" in item["invoice"]["risk_indicators"]
+
+
+def test_audit_queue_excludes_trusted_vendor_invoice(
+    client,
+    onboarded_company,
+):
+    headers = auth_headers(onboarded_company)
+
+    create_vendor(client, headers)
+
+    upload_invoice(
+        client,
+        headers,
+        vendor_name="Acme Supplies Ltd",
+        invoice_number="INV-ACME-AUDIT",
+        email="accounts@acme.example",
+        tax_number="TAX-ACME-1",
+    )
+
+    queue = client.get("/api/audit-reviews", headers=headers).json()
+
+    assert queue["total"] == 0
+
+
 def test_prediction_endpoint_checks_vendor_registry(client, onboarded_company):
     headers = auth_headers(onboarded_company)
 

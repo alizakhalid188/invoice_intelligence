@@ -6,9 +6,10 @@ from sqlalchemy.orm import Session
 
 from app.core.security import get_current_company
 from app.database.connection import get_db
-from app.models import Company, Invoice, Vendor
+from app.models import Company, Invoice
 from app.schemas.invoice import InvoiceListResponse
 from app.services.invoice_service import process_invoices
+from app.services.vendor_service import registered_vendor_keys
 from app.utils.file_validator import read_invoice_file
 
 
@@ -70,17 +71,11 @@ def list_invoices(
 
     # Annotate each invoice with the current registry state in one query
     # rather than freezing a flag on the invoice at ingestion time.
-    vendor_keys = {item.vendor_key for item in items}
-    registered_keys: set[str] = set()
-
-    if vendor_keys:
-        registered_keys = {
-            key
-            for (key,) in db.query(Vendor.vendor_key).filter(
-                Vendor.company_id == current_company.id,
-                Vendor.vendor_key.in_(vendor_keys)
-            ).all()
-        }
+    registered_keys = registered_vendor_keys(
+        db,
+        current_company.id,
+        {item.vendor_key for item in items},
+    )
 
     for item in items:
         # ``vendor_registered`` is computed per request, not stored on the

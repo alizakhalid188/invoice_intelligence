@@ -386,6 +386,11 @@ human audit decisions for this company.
 
 Audit reviews are the company's decisions on risky invoices. A review is
 created or updated per invoice, and the invoice status follows the verdict.
+The queue contains invoices whose model risk level is High or Medium, invoices
+already marked `flagged`, and invoices carrying a vendor-verification risk
+indicator (unregistered, blocked, inactive or name-mismatched vendor) even when
+their model risk level is Low. Queue items include `vendor_registered`, computed
+from the current registry at request time.
 
 | Method | Endpoint                        | Auth | Description |
 | ------ | ------------------------------- | ---- | ----------- |
